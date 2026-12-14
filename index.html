@@ -107,177 +107,187 @@
   </style>
 </head>
 <body>
-  <main>
-    <h1>LinkHub test links</h1>
-    <p class="hint">
-      Android uses the LinkHub redirect for the selected environment. iOS uses the callback route
-      on <code>system.aliorbank.pl</code> with the selected environment path.
-    </p>
+<main>
+  <h1>LinkHub test links</h1>
+  <p class="hint">
+    Android uses the LinkHub redirect for the selected environment. iOS uses the callback route
+    on <code>system.aliorbank.pl</code> with the selected environment path.
+  </p>
 
-    <section class="controls" aria-label="Link settings">
-      <label>
-        Environment
-        <select id="environment">
-          <option value="tst">TST</option>
-          <option value="acc">AKCEPT</option>
-          <option value="prd">PROD</option>
-        </select>
-      </label>
-      <label>
-        partnerId
-        <input id="partnerId" placeholder="TST_KI2">
-      </label>
-      <label>
-        applicationId
-        <input id="applicationId" placeholder="rotator">
-      </label>
-      <label>
-        fallbackCode
-        <input id="fallbackCode" placeholder="Optional">
-      </label>
-      <label>
-        gclid
-        <input id="gclid" placeholder="Optional">
-      </label>
-      <label>
-        gbraid
-        <input id="gbraid" placeholder="Optional">
-      </label>
-      <label>
-        wbraid
-        <input id="wbraid" placeholder="Optional">
-      </label>
-      <label>
-        fbc
-        <input id="fbc" placeholder="Optional">
-      </label>
-      <label>
-        fbclid
-        <input id="fbclid" placeholder="Optional">
-      </label>
-    </section>
+  <section class="controls" aria-label="Link settings">
+    <label>
+      Environment
+      <select id="environment">
+        <option value="tst">TST</option>
+        <option value="acc">AKCEPT</option>
+        <option value="prd">PROD</option>
+      </select>
+    </label>
+    <label>
+      partnerId
+      <input id="partnerId" placeholder="TST_KI2">
+    </label>
+    <label>
+      applicationId
+      <input id="applicationId" placeholder="rotator">
+    </label>
+    <label>
+      gclid
+      <input id="gclid" placeholder="Optional">
+    </label>
+    <label>
+      gbraid
+      <input id="gbraid" placeholder="Optional">
+    </label>
+    <label>
+      wbraid
+      <input id="wbraid" placeholder="Optional">
+    </label>
+    <label>
+      fbc
+      <input id="fbc" placeholder="Optional">
+    </label>
+    <label>
+      fbclid
+      <input id="fbclid" placeholder="Optional">
+    </label>
+  </section>
 
-    <table>
-      <thead>
-        <tr>
-          <th>Wniosek</th>
-          <th>Code</th>
-          <th>Android/iOS Link</th>
-          <th>Link Fallback</th>
-        </tr>
-      </thead>
-      <tbody id="links"></tbody>
-    </table>
-  </main>
+  <table>
+    <thead>
+    <tr>
+      <th>Wniosek</th>
+      <th>Code</th>
+      <th>Android/iOS Link</th>
+      <th>Link Fallback</th>
+    </tr>
+    </thead>
+    <tbody id="links"></tbody>
+  </table>
+</main>
 
-  <script>
-    const applications = [
-      ["Alior Konto", "WNIOSEK_AK"],
-      ["Alior Konto Plus", "WNIOSEK_AKP"],
-      ["Konto walutowe EUR", "WNIOSEK_RWA_EUR"],
-      ["Konto walutowe USD", "WNIOSEK_RWA_USD"],
-      ["Konto walutowe GBP", "WNIOSEK_RWA_GBP"],
-      ["Konto walutowe CHF", "WNIOSEK_RWA_CHF"],
-      ["Konto Max Oszczednosciowe", "WNIOSEK_KMO"],
-      ["Alior Konto Oszczednosciowe", "WNIOSEK_AKO"],
-      ["Lokata na nowe srodki", "WNIOSEK_LNNS"],
-      ["Lokata standardowa", "WNIOSEK_LS"],
-      ["Karta kredytowa Mastercard OK!", "WNIOSEK_KKOK"],
-      ["Karta kredytowa Mastercard TU i TAM", "WNIOSEK_KKMTT"],
-      ["Limit w koncie osobistym", "WNIOSEK_LWKO"],
-      ["Kredyty", "WNIOSKI_KREDYTY"],
-      ["Ubezpieczenie", "WNIOSKI_UBEZPIECZENIA"],
-      ["Oferta dla mlodych", "WNIOSKI_DLAMLODYCH"],
-      ["Inwestycje", "WNIOSKI_INWESTYCJE"],
-      ["Oszczednosci", "WNIOSKI_OSZCZEDNOSCI"],
-      ["Konta", "WNIOSKI_KONTA"],
-      ["Karty", "WNIOSKI_KARTY"],
-      ["Dla Ciebie", "WNIOSKI_DLACIEBIE"],
-    ];
+<script>
+  const applications = [
+    ["Alior Konto", "WNIOSEK_AK"],
+    ["Alior Konto Plus", "WNIOSEK_AKP"],
+    ["Konto walutowe EUR", "WNIOSEK_RWA_EUR"],
+    ["Konto walutowe USD", "WNIOSEK_RWA_USD"],
+    ["Konto walutowe GBP", "WNIOSEK_RWA_GBP"],
+    ["Konto walutowe CHF", "WNIOSEK_RWA_CHF"],
+    ["Konto Max Oszczednosciowe", "WNIOSEK_KMO"],
+    ["Alior Konto Oszczednosciowe", "WNIOSEK_AKO"],
+    ["Lokata na nowe srodki", "WNIOSEK_LNNS"],
+    ["Lokata standardowa", "WNIOSEK_LS"],
+    ["Karta kredytowa Mastercard OK!", "WNIOSEK_KKOK"],
+    ["Karta kredytowa Mastercard TU i TAM", "WNIOSEK_KKMTT"],
+    ["Limit w koncie osobistym", "WNIOSEK_LWKO"],
+    ["Kredyty", "WNIOSKI_KREDYTY"],
+    ["Ubezpieczenie", "WNIOSKI_UBEZPIECZENIA"],
+    ["Oferta dla mlodych", "WNIOSKI_DLAMLODYCH"],
+    ["Inwestycje", "WNIOSKI_INWESTYCJE"],
+    ["Oszczednosci", "WNIOSKI_OSZCZEDNOSCI"],
+    ["Konta", "WNIOSKI_KONTA"],
+    ["Karty", "WNIOSKI_KARTY"],
+    ["Dla Ciebie", "WNIOSKI_DLACIEBIE"],
+    ["IKE - informacje", "ABOUT_IKE"],
+    ["IKZE - informacje", "ABOUT_IKZE"],
+    ["Makler IKE", "MORE_BROKERAGE_IKE"],
+    ["Makler IKZE", "MORE_BROKERAGE_IKZE"],
+    ["Makler - więcej", "MORE_BROKERAGE"],
+    ["Fundusze - więcej", "MORE_FUNDS"],
+    ["Forex - więcej", "MORE_FOREX"],
+    ["Konta walutowe - oferty", "OFFERS_FOREIGN_ACCOUNTS"],
+    ["OKI - zgoda", "OKI_AGREEMENT"],
+    ["Otwarcie konta walutowego", "FOREIGN_ACCOUNT_OPEN"],
+    ["Konto dla dzieci - otwarcie wniosku", "ACCOUNT_KIDS_APPLICATION_OPEN"],
+    ["Ubezpieczenie Globtroter", "INSURANCE_GLOBTROTER"],
+    ["Ubezpieczenie Moto", "INSURANCE_MOTO"],
+    ["MIFID - otwarcie", "MIFID_OPEN"],
+    ["MIFID - ekran prompt", "MIFID_PROMPT_SCREEN"],
+  ];
 
-    const hosts = {
-      tst: "test.system.aliorbank.pl",
-      acc: "akcept.system.aliorbank.pl",
-      prd: "system.aliorbank.pl",
+  const hosts = {
+    tst: "test.system.aliorbank.pl",
+    acc: "akcept.system.aliorbank.pl",
+    prd: "system.aliorbank.pl",
+  };
+
+  const inputs = [
+    "environment",
+    "partnerId",
+    "applicationId",
+    "gclid",
+    "gbraid",
+    "wbraid",
+    "fbc",
+    "fbclid",
+  ].map((id) => document.getElementById(id));
+
+  function paramsFor(code) {
+    const params = new URLSearchParams({ code });
+    inputs.slice(1).forEach((input) => {
+      if (input.value.trim()) {
+        params.set(input.id, input.value.trim());
+      }
+    });
+    return params.toString();
+  }
+
+  function linksFor(code) {
+    const environment = document.getElementById("environment").value;
+    const parameters = paramsFor(code);
+    return {
+      android: `https://${hosts[environment]}/ib/api/linkhub/redirect?${parameters}`,
+      ios: `https://system.aliorbank.pl/mobile/${environment}/redirect/open?${parameters}`,
     };
+  }
 
-    const inputs = [
-      "environment",
-      "partnerId",
-      "applicationId",
-      "fallbackCode",
-      "gclid",
-      "gbraid",
-      "wbraid",
-      "fbc",
-      "fbclid",
-    ].map((id) => document.getElementById(id));
+  function actions(url) {
+    const wrapper = document.createElement("div");
+    wrapper.className = "actions";
 
-    function paramsFor(code) {
-      const params = new URLSearchParams({ code });
-      inputs.slice(1).forEach((input) => {
-        if (input.value.trim()) {
-          params.set(input.id, input.value.trim());
-        }
-      });
-      return params.toString();
-    }
+    const open = document.createElement("a");
+    open.href = url;
+    open.target = "_blank";
+    open.rel = "noopener";
+    open.textContent = "Otworz";
 
-    function linksFor(code) {
-      const environment = document.getElementById("environment").value;
-      const parameters = paramsFor(code);
-      return {
-        android: `https://${hosts[environment]}/ib/api/linkhub/redirect?${parameters}`,
-        ios: `https://system.aliorbank.pl/mobile/${environment}/redirect/open?${parameters}`,
-      };
-    }
+    const copy = document.createElement("button");
+    copy.type = "button";
+    copy.textContent = "Kopiuj";
+    copy.addEventListener("click", async () => {
+      await navigator.clipboard.writeText(url);
+      copy.textContent = "Skopiowano";
+      setTimeout(() => { copy.textContent = "Kopiuj"; }, 1500);
+    });
 
-    function actions(url) {
-      const wrapper = document.createElement("div");
-      wrapper.className = "actions";
+    wrapper.append(open, copy);
+    return wrapper;
+  }
 
-      const open = document.createElement("a");
-      open.href = url;
-      open.target = "_blank";
-      open.rel = "noopener";
-      open.textContent = "Otworz";
+  function render() {
+    const rows = document.getElementById("links");
+    rows.replaceChildren();
 
-      const copy = document.createElement("button");
-      copy.type = "button";
-      copy.textContent = "Kopiuj";
-      copy.addEventListener("click", async () => {
-        await navigator.clipboard.writeText(url);
-        copy.textContent = "Skopiowano";
-        setTimeout(() => { copy.textContent = "Kopiuj"; }, 1500);
-      });
+    applications.forEach(([name, code]) => {
+      const urls = linksFor(code);
+      const row = document.createElement("tr");
+      const nameCell = document.createElement("td");
+      const codeCell = document.createElement("td");
+      const androidCell = document.createElement("td");
+      const iosCell = document.createElement("td");
 
-      wrapper.append(open, copy);
-      return wrapper;
-    }
+      nameCell.textContent = name;
+      codeCell.innerHTML = `<code>${code}</code>`;
+      androidCell.append(actions(urls.android));
+      iosCell.append(actions(urls.ios));
+      row.append(nameCell, codeCell, androidCell, iosCell);
+      rows.append(row);
+    });
+  }
 
-    function render() {
-      const rows = document.getElementById("links");
-      rows.replaceChildren();
-
-      applications.forEach(([name, code]) => {
-        const urls = linksFor(code);
-        const row = document.createElement("tr");
-        const nameCell = document.createElement("td");
-        const codeCell = document.createElement("td");
-        const androidCell = document.createElement("td");
-        const iosCell = document.createElement("td");
-
-        nameCell.textContent = name;
-        codeCell.innerHTML = `<code>${code}</code>`;
-        androidCell.append(actions(urls.android));
-        iosCell.append(actions(urls.ios));
-        row.append(nameCell, codeCell, androidCell, iosCell);
-        rows.append(row);
-      });
-    }
-
-    inputs.forEach((input) => input.addEventListener("input", render));
-    render();
-  </script>
+  inputs.forEach((input) => input.addEventListener("input", render));
+  render();
+</script>
 </body>
 </html>
